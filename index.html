@@ -22,6 +22,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="keywords" content="MotolMixFusion, mix fusion restaurant, restaurace Motol, jídelna Motol, motol jidelna, jidelna motol, závodní jídelna Motol jídelní lístek, česká kuchyně, asijská kuchyně, thajská kuchyně, řízek, guláš, pad thai, oběd u FN Motol, rozvoz jídla Motol, výdejna jídla Motol, otevírací doba, thai food near me, thai restaurants open now, restaurace Praha 5">
 <link rel="stylesheet" href="style.css?v=5">
+<style>
+  /* Italsky listek ma u kazdeho jidla cesky popis, takze jednoradkova
+     .menu-list by se lamala. Radek je proto dvoupatrovy: nazev s cenou,
+     pod tim popis. Styly jsou tady a ne ve style.css - ten je sdileny
+     a verzovany a tohle patri jen k teto jedne sekci. */
+  .it-list { list-style: none; margin: 0; padding: 0; }
+  .it-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .it-row { display: flex; align-items: baseline; gap: 8px; }
+  .it-name { font-weight: 600; font-size: 15.5px; }
+  .it-dots { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-4px); }
+  .it-desc { font-size: 13.5px; opacity: 0.72; margin: 3px 0 0; line-height: 1.5; }
+
+  .it-tag {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--terracotta); border: 1px solid var(--terracotta); border-radius: 20px;
+    padding: 0 6px; white-space: nowrap;
+  }
+
+  .it-legend { margin-top: 22px; font-size: 12.5px; line-height: 1.7; opacity: 0.7; max-width: 70ch; }
+  .it-legend b { font-weight: 600; opacity: 0.85; }
+
+  @media (max-width: 480px) { .it-name { font-size: 14.5px; } .it-desc { font-size: 13px; } }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -405,6 +428,7 @@
         <div class="nav-dropdown-list">
           <a href="index.html#menu" data-i18n="nav.menuGo">Jídelníček to GO</a>
           <a href="index2.html#menu2" data-i18n="nav.menuRestaurant">Restaurační menu</a>
+          <a href="#italske" data-i18n="nav.menuItaly">Italský večer</a>
         </div>
       </details>
       <a href="#objednat" data-i18n="nav.order">Objednat</a>
@@ -510,6 +534,83 @@
       <a href="#objednat" id="dishOrderLink" class="dish-order-link" data-i18n="hero.btnOrder">Chci objednat</a>
     </div>
   </div>
+
+  <!-- ODDĚLENÍ 01b — ITALSKÝ VEČER. Jednorázová akce (pondělí 30. 11. 2026),
+       vaří italský kuchař. Stojí pod jídelníčkem to GO, ne nad ním - každý
+       den se vaří to ostatní. Až večer skončí, celá sekce i styly v hlavičce
+       jdou pryč; zpátky se dají vzít z historie (commit e3ae67e). -->
+  <section class="dept" id="italske">
+    <div class="wrap">
+      <div class="dept-head">
+        <span class="dept-num">Pondělí 30. listopadu, 12:00–22:00</span>
+        <h2>Italský večer</h2>
+      </div>
+      <p class="note">Vaří u nás italský kuchař. Rezervace na telefonu <a href="tel:+420604962398">604&nbsp;962&nbsp;398</a>.</p>
+
+      <div class="board">
+        <div class="board-col">
+          <h3>Předkrmy a malé</h3>
+          <ul class="it-list">
+            <li>
+              <div class="it-row"><span class="it-name">Bruschette al pomodoro</span><span class="it-tag">Bezmasé</span><span class="it-dots"></span></div>
+              <p class="it-desc">Bruschety s rajčaty</p>
+            </li>
+            <li>
+              <div class="it-row"><span class="it-name">Zeppoline napoletane</span><span class="it-tag">Bezmasé</span><span class="it-dots"></span></div>
+              <p class="it-desc">Neapolské smažené těstíčko</p>
+            </li>
+            <li>
+              <div class="it-row"><span class="it-name">Frittura di calamari</span><span class="it-dots"></span></div>
+              <p class="it-desc">Smažené kalamáry</p>
+            </li>
+          </ul>
+
+          <h3 class="mt">Polévka</h3>
+          <ul class="it-list">
+            <li>
+              <div class="it-row"><span class="it-name">Zuppa di verdure con filetti di pollo</span><span class="it-dots"></span></div>
+              <p class="it-desc">Zeleninová polévka s kuřecími filátky</p>
+            </li>
+          </ul>
+        </div>
+        <div class="board-col">
+          <h3>Těstoviny a noky</h3>
+          <ul class="it-list">
+            <li>
+              <div class="it-row"><span class="it-name">Lasagne al forno</span><span class="it-dots"></span><span class="price">265 Kč</span></div>
+              <p class="it-desc">Lasagne zapékané v troubě</p>
+            </li>
+            <li>
+              <div class="it-row"><span class="it-name">Fettuccine alla bolognese</span><span class="it-dots"></span></div>
+              <p class="it-desc">Fettuccine s boloňským ragú</p>
+            </li>
+            <li>
+              <div class="it-row"><span class="it-name">Gnocchi alla sorrentina</span><span class="it-tag">Bezmasé</span><span class="it-dots"></span></div>
+              <p class="it-desc">Noky po sorrentsku s rajčaty, mozzarellou a bazalkou</p>
+            </li>
+            <li>
+              <div class="it-row"><span class="it-name">Spaghetti aglio, olio e peperoncino</span><span class="it-tag">Bezmasé</span><span class="it-dots"></span><span class="price">160 Kč</span></div>
+              <p class="it-desc">Špagety s česnekem, olivovým olejem a chilli</p>
+            </li>
+            <li>
+              <div class="it-row"><span class="it-name">Spaghetti con calamari</span><span class="it-dots"></span></div>
+              <p class="it-desc">Špagety s kalamáry</p>
+            </li>
+          </ul>
+
+          <h3 class="mt">Z pekáče</h3>
+          <ul class="it-list">
+            <li>
+              <div class="it-row"><span class="it-name">Parmigiana di melanzane</span><span class="it-tag">Bezmasé</span><span class="it-dots"></span><span class="price">240 Kč</span></div>
+              <p class="it-desc">Zapékaný lilek s rajčaty, mozzarellou a parmazánem</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="it-legend"><b>Ceny a alergeny:</b> u jídel bez ceny vám cenu i alergeny řekne obsluha. Nabídka platí jen tento jeden večer, dokud zásoba stačí.</p>
+    </div>
+  </section>
 
   <!-- ODDĚLENÍ — NÁPOJE A SPECIALITY (lístky běží na pokladně a samy se aktualizují) -->
   <section class="dept" id="napoje">
