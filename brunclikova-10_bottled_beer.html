@@ -49,6 +49,22 @@
     color: rgba(58, 52, 44, 0.6);
   }
 
+  /* Dalsi fotky pod hlavni dvojici. Fotky jsou ruzne na vysku i na sirku,
+     takze se nerovnaji na stejnou vysku - kazda si drzi svuj tvar a mrizka
+     se sama prizpusobi tomu, kolik jich je. */
+  .lahev-galerie {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px; margin: 30px 0 0;
+  }
+  .lahev-galerie figure { margin: 0; }
+  .lahev-galerie img {
+    display: block; width: 100%; height: auto; border-radius: 14px;
+    border: 1px solid var(--line);
+  }
+  .lahev-galerie figcaption {
+    margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: rgba(58, 52, 44, 0.6);
+  }
+
   .lahev-text p { margin: 0 0 14px; font-size: 16px; line-height: 1.8; color: rgba(58, 50, 43, 0.88); max-width: 62ch; }
   .lahev-text p:last-child { margin-bottom: 0; }
   .lahev-text h2 {
@@ -136,6 +152,24 @@
         <!-- ─────────────── KONEC MÍSTA NA TEXT ─────────────── -->
 
       </div>
+    </div>
+
+    <!-- ──────────────────────────────────────────────────────────────
+         DALŠÍ FOTKY. Novou přidáš tak, že zkopíruješ celý blok od
+         "figure" po jeho konec a přepíšeš jméno souboru;
+         fotky patří do složky images/drink/.
+         Když soubor chybí, fotka se sama schová a stránka zůstane v pořádku.
+         ────────────────────────────────────────────────────────────── -->
+    <div class="lahev-galerie">
+
+      <figure>
+        <img src="images/drink/p_brunclikova-lahev-2.jpg"
+             alt="Brunclíkova 10° v lahvi mezi tácky Four Elements a sklenicí"
+             width="1280" height="720" loading="lazy"
+             onerror="this.closest('figure').style.display='none'">
+        <figcaption>Lahev, tácky a sklenice — tak, jak ji u nás dostanete</figcaption>
+      </figure>
+
     </div>
 
     <p class="lahev-foot">
