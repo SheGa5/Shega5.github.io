@@ -22,6 +22,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="keywords" content="MotolMixFusion, mix fusion restaurant, restaurace Motol, jídelna Motol, motol jidelna, jidelna motol, závodní jídelna Motol jídelní lístek, česká kuchyně, asijská kuchyně, thajská kuchyně, řízek, guláš, pad thai, oběd u FN Motol, rozvoz jídla Motol, výdejna jídla Motol, otevírací doba, thai food near me, thai restaurants open now, restaurace Praha 5">
 <link rel="stylesheet" href="style.css?v=5">
+<style>
+  /* Dnešní polední nabídka. Jídelníček níž má ceny napsané ve stránce, ale
+     polední nabídka se mění každý den a cena u ní bývá jiná - proto se tahá
+     z pokladny. Když na dnešek nic zadaného není, blok se vůbec neukáže. */
+  .dnes { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-top: 26px; }
+  .dnes-hlava { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em;
+                text-transform: uppercase; color: var(--terracotta); margin: 0 0 10px; }
+  .dnes-list { list-style: none; margin: 0; padding: 0; }
+  .dnes-list li { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; }
+  .dnes-list li + li { border-top: 1px solid var(--line); }
+  .dnes-nazev { font-weight: 600; font-size: 15.5px; }
+  .dnes-dots { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-4px); }
+  .dnes-pozn { font-size: 13.5px; opacity: 0.72; }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -459,6 +473,8 @@
         <h2 data-i18n="menu.title">Jídelníček to GO</h2>
       </div>
 
+      <div class="dnes" id="dnesniNabidka" hidden></div>
+
       <div class="board">
         <div class="board-col">
           <h3 data-i18n="menu.mainsHeading">Hlavní jídla</h3>
@@ -633,5 +649,36 @@
 <script src="lang.js?v=5"></script>
 <script src="chatbot.js"></script>
 <script src="visit.js?v=4"></script>
+<script>
+// Dnešní polední nabídka z pokladny. Na webu dřív svítila běžná cena jídla,
+// zatímco u stolu se účtovala promo cena z nabídky - host viděl jedno číslo
+// a platil druhé. Když pokladna neodpoví nebo na dnešek nic není, blok
+// zůstane schovaný a stránka vypadá jako dřív.
+(function () {
+  var box = document.getElementById('dnesniNabidka');
+  if (!box) return;
+  var API = 'https://motolmixfusion-pos.onrender.com';
+  var esc = function (t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+  fetch(API + '/api/public/denni-menu')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var polozky = (d && d.polozky) || [];
+      if (!polozky.length) return;
+      var radky = polozky.map(function (p) {
+        if (p.typ === 'poznámka') return '<li><span class="dnes-pozn">' + esc(p.nazev) + '</span></li>';
+        return '<li><span class="dnes-nazev">' + esc(p.nazev) + '</span>' +
+               '<span class="dnes-dots"></span>' +
+               (p.cena ? '<span class="price">' + p.cena + ' Kč</span>' : '') + '</li>';
+      }).join('');
+      box.innerHTML = '<p class="dnes-hlava">Dnešní polední nabídka</p>' +
+                      '<ul class="dnes-list">' + radky + '</ul>';
+      box.hidden = false;
+    })
+    .catch(function () { /* stránka funguje dál i bez pokladny */ });
+})();
+</script>
 </body>
 </html>
