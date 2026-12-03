@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ikona webu: soubory patri do korene repa vedle index.html -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Brunclíkova 10° v lahvi | MotolMixFusion</title>
+<meta name="description" content="Brunclíkova 10° z pražského pivovaru Four Elements nově i v lahvi — vezmete si ji domů z MotolMixFusion, Kudrnova 234/6, Praha 5 – Motol.">
+<meta name="keywords" content="Brunclíkova 10 lahvové, Four Elements Brewery, lahvové pivo Praha 5, pivo s sebou Motol, MotolMixFusion">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Brunclíkova v lahvi ----------
+     Stránka je schválně jednoduchá: fotka a text vedle ní. Místa, kam se
+     píše, jsou dole označená komentářem — text se mění častěji než cokoli
+     jiného a nemá se kvůli němu hrabat ve zbytku stránky. */
+  .lahev-intro { padding: 32px 0 4px; }
+  .lahev-intro h1 {
+    font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 8px; color: var(--ink);
+  }
+  .lahev-znacka {
+    display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
+    color: var(--terracotta); background: rgba(201, 113, 63, 0.12);
+    padding: 5px 12px; border-radius: 20px;
+  }
+
+  .lahev-grid {
+    display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 34px; align-items: start; margin: 26px 0 0;
+  }
+  @media (max-width: 760px) { .lahev-grid { grid-template-columns: 1fr; gap: 22px; } }
+
+  /* width/height drzi misto uz pred nactenim, aby stranka nepodskocila */
+  .lahev-foto { margin: 0; }
+  .lahev-foto img {
+    display: block; width: 100%; height: auto; border-radius: 14px;
+    border: 1px solid var(--line);
+  }
+  .lahev-foto figcaption {
+    margin-top: 10px; font-size: 12.5px; line-height: 1.6;
+    color: rgba(58, 52, 44, 0.6);
+  }
+
+  .lahev-text p { margin: 0 0 14px; font-size: 16px; line-height: 1.8; color: rgba(58, 50, 43, 0.88); max-width: 62ch; }
+  .lahev-text p:last-child { margin-bottom: 0; }
+  .lahev-text h2 {
+    font-family: var(--font-display); font-size: 22px; margin: 26px 0 10px; color: var(--ink);
+  }
+
+  .lahev-cena {
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    margin: 4px 0 20px; padding: 14px 18px;
+    background: rgba(201, 113, 63, 0.08); border-radius: 12px;
+  }
+  .lahev-cena b { font-family: var(--font-display); font-size: 30px; color: var(--terracotta); }
+  .lahev-cena span { font-size: 14px; color: rgba(58, 52, 44, 0.7); }
+
+  .lahev-foot {
+    margin: 30px 0 0; font-size: 13px; line-height: 1.7; color: rgba(58, 52, 44, 0.7);
+    border-top: 1px solid var(--line); padding-top: 16px;
+  }
+  .lahev-zpet {
+    display: inline-flex; align-items: center; gap: 8px; margin: 26px 0 40px;
+    font-size: 14px; font-weight: 600; color: var(--terracotta); text-decoration: none;
+  }
+  .lahev-zpet:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="logo">MOTOL<span>MIX</span>FUSION</div>
+    <nav class="topnav">
+      <details class="nav-dropdown">
+        <summary data-i18n="nav.menu">Menu</summary>
+        <div class="nav-dropdown-list">
+          <a href="index.html#menu" data-i18n="nav.menuGo">Jídelníček to GO</a>
+          <a href="index2.html#menu2" data-i18n="nav.menuRestaurant">Restaurační menu</a>
+        </div>
+      </details>
+      <a href="https://motolmixfusion-pos.onrender.com/order.html" target="_blank" rel="noopener" data-i18n="nav.order">Objednat</a>
+      <a href="index.html#kde" data-i18n="nav.location">Kde nás najdete</a>
+      <a href="index.html#kontakt" data-i18n="nav.contact">Kontakt</a>
+      <a href="akce.html" data-i18n="nav.events">Události</a>
+      <a href="/wokac/eet2.html" data-i18n="nav.eet">EET 2.0</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="lahev-intro">
+      <p class="lahev-znacka">🍾 Novinka v lahvi</p>
+      <h1>Brunclíkova 10° v lahvi</h1>
+    </div>
+
+    <div class="lahev-grid">
+
+      <figure class="lahev-foto">
+        <img src="images/drink/p_brunclikova-lahev.jpg"
+             alt="Lahev Brunclíkové 10° z pivovaru Four Elements s dřevěnými tácky"
+             width="832" height="1248" loading="lazy">
+        <figcaption>Brunclíkova 10° — pražský pivovar Four Elements</figcaption>
+      </figure>
+
+      <div class="lahev-text">
+
+        <!-- ──────────────────────────────────────────────────────────────
+             SEM PIŠ TEXT. Každý odstavec je jeden řádek <p>…</p>.
+             Odstavec přidáš tak, že zkopíruješ celý řádek a přepíšeš text.
+             ────────────────────────────────────────────────────────────── -->
+
+        <p>Brunclíkovu znáte z našeho výčepu — teď si ji můžete odnést domů v lahvi.</p>
+
+        <p>Světlé výčepní pivo z pražského pivovaru Four Elements, stejné jako to, které u nás teče z kohoutu.</p>
+
+        <!-- Cena: přepiš číslo, nebo celý blok smaž, dokud cena není jistá. -->
+        <div class="lahev-cena">
+          <b>— Kč</b>
+          <span>0,5 l · s sebou i k posezení</span>
+        </div>
+
+        <h2>Kde ji dostanete</h2>
+        <p>U nás na place, dokud zásoba stačí. Stačí si říct obsluze.</p>
+
+        <!-- ─────────────── KONEC MÍSTA NA TEXT ─────────────── -->
+
+      </div>
+    </div>
+
+    <p class="lahev-foot">
+      MotolMixFusion · Kudrnova 234/6, Praha 5 – Motol<br>
+      Mrkněte taky na <a href="brunclikova-10_draft_beer.html">točenou Brunclíkovou</a>,
+      <a href="piva.html">pivní lístek</a> nebo <a href="vina.html">vinný lístek</a>.
+    </p>
+
+    <a class="lahev-zpet" href="index.html">‹ Zpátky na hlavní stránku</a>
+
+  </div>
+</main>
+
+<script src="lang.js?v=5" defer></script>
+</body>
+</html>
