@@ -71,6 +71,27 @@
     font-family: var(--font-display); font-size: 22px; margin: 26px 0 10px; color: var(--ink);
   }
 
+  /* Text ze zadni etikety. Je to cizi slovo, ne nase - proto citace a ne
+     obycejny odstavec. Anglicka verze je na etikete taky, takze ji tu ma
+     host z nemocnice taky kde najit. */
+  .lahev-citace {
+    margin: 4px 0 22px; padding: 18px 22px; border-left: 4px solid var(--terracotta);
+    background: rgba(201, 113, 63, 0.06); border-radius: 0 12px 12px 0;
+  }
+  .lahev-citace p {
+    margin: 0 0 12px; font-family: var(--font-display); font-size: 17px;
+    line-height: 1.7; color: rgba(58, 50, 43, 0.92);
+  }
+  .lahev-citace p:last-of-type { margin-bottom: 0; }
+  .lahev-citace .lahev-citace-en {
+    font-family: inherit; font-size: 14px; font-style: italic;
+    color: rgba(58, 52, 44, 0.62);
+  }
+  .lahev-citace footer {
+    margin-top: 12px; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase;
+    color: rgba(58, 52, 44, 0.5);
+  }
+
   .lahev-cena {
     display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
     margin: 4px 0 20px; padding: 14px 18px;
@@ -136,15 +157,34 @@
              Odstavec přidáš tak, že zkopíruješ celý řádek a přepíšeš text.
              ────────────────────────────────────────────────────────────── -->
 
-        <p>Brunclíkovu znáte z našeho výčepu — teď si ji můžete odnést domů v lahvi.</p>
+        <p>Brunclíkovu znáte z našeho výčepu — teď si ji můžete odnést domů
+           v lahvi. Světlé výčepní pivo z pražského pivovaru Four Elements,
+           stejné jako to, které u nás teče z kohoutu.</p>
 
-        <p>Světlé výčepní pivo z pražského pivovaru Four Elements, stejné jako to, které u nás teče z kohoutu.</p>
+        <h2>Proč se tak jmenuje</h2>
+        <p>Není to jen další desítka. Na zadní etiketě stojí, komu je pivo
+           připsané:</p>
 
-        <!-- Cena: přepiš číslo, nebo celý blok smaž, dokud cena není jistá. -->
+        <blockquote class="lahev-citace">
+          <p>Pivo vařené na počest a oslavu jedné chvályhodné události —
+             znovuotevření našeho milovaného Sokola v Motole. Je potřeba mít
+             své sny, a za ty, které vedou ku prospěchu a zdraví společnosti,
+             je potřeba se postavit a hlasitě bojovat. Pro naše děti, za
+             všechny, kteří přiložili ruku k dílu. Na zdar!</p>
+          <p class="lahev-citace-en">A beer brewed in honor and celebration of
+             a laudable event — the reopening of our beloved Sokol in Motol.
+             You need to have your dreams, and you need to stand up and fight
+             loudly for those that lead to the benefit and health of society.
+             For our children, for everyone who put a hand to the work. Na zdar!</p>
+          <footer>Text ze zadní etikety</footer>
+        </blockquote>
+
+        <!-- Cena: až ji budeme vědět, odkomentuj blok a přepiš číslo.
         <div class="lahev-cena">
-          <b>— Kč</b>
+          <b>00 Kč</b>
           <span>0,5 l · s sebou i k posezení</span>
         </div>
+        -->
 
         <h2>Kde ji dostanete</h2>
         <p>U nás na place, dokud zásoba stačí. Stačí si říct obsluze.</p>
