@@ -473,6 +473,10 @@ h1 {
 /* ---------- footer ---------- */
 .site-footer2 { background: var(--ink); color: rgba(247,242,233,0.65); padding: 24px 0; font-size: 12.5px; }
 .footer2-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Druha provozovna - drobnym pismem pod hlavni adresou, bez mapy a bez
+   oteviraci doby. Stejne pravidlo je i ve style.css pro zbytek webu. */
+.footer-druha { flex-basis: 100%; margin-top: 6px; font-size: 11.5px; opacity: 0.75; }
 .footer2-inner a { text-decoration: none; color: var(--gold); font-weight: 600; }
 
 /* ---------- inquiry popup (shared pattern) ---------- */
