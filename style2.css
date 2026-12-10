@@ -476,7 +476,8 @@ h1 {
 
 /* Druha provozovna - drobnym pismem pod hlavni adresou, bez mapy a bez
    oteviraci doby. Stejne pravidlo je i ve style.css pro zbytek webu. */
-.footer-druha { flex-basis: 100%; margin-top: 6px; font-size: 11.5px; opacity: 0.75; }
+.footer-druha { font-size: 11px; opacity: 0.7; margin-left: -8px; }
+@media (max-width: 640px) { .footer-druha { margin-left: 0; } }
 .footer2-inner a { text-decoration: none; color: var(--gold); font-weight: 600; }
 
 /* ---------- inquiry popup (shared pattern) ---------- */

@@ -405,12 +405,8 @@ address { font-style: normal; font-size: 17px; margin: 16px 0 20px; line-height:
 /* Druha provozovna. Je to udaj pro toho, kdo ho hleda - ne lakadlo, takze
    stoji pod hlavni adresou a drobnym pismem jako IČO. Zadna mapa, zadna
    oteviraci doba; dokud nebude co slibovat, nema co slibovat. */
-.footer-druha {
-  flex-basis: 100%;
-  margin-top: 6px;
-  font-size: 11.5px;
-  opacity: 0.75;
-}
+.footer-druha { font-size: 11px; opacity: 0.7; margin-left: -8px; }
+@media (max-width: 640px) { .footer-druha { margin-left: 0; } }
 
 /* ---------- language switcher ---------- */
 .lang-btn {
