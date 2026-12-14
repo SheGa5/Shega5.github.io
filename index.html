@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://motolmixfusion.cz/images/main_banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="keywords" content="MotolMixFusion, mix fusion restaurant, restaurace Motol, jídelna Motol, motol jidelna, jidelna motol, závodní jídelna Motol jídelní lístek, česká kuchyně, asijská kuchyně, thajská kuchyně, řízek, guláš, pad thai, oběd u FN Motol, rozvoz jídla Motol, výdejna jídla Motol, otevírací doba, thai food near me, thai restaurants open now, restaurace Praha 5">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
   /* Dnešní polední nabídka. Jídelníček níž má ceny napsané ve stránce, ale
      polední nabídka se mění každý den a cena u ní bývá jiná - proto se tahá
@@ -473,6 +473,21 @@
         <h2 data-i18n="menu.title">Jídelníček to GO</h2>
       </div>
 
+      <!-- ──────────────────────────────────────────────────────────────
+           DOČASNÉ OMEZENÍ PROVOZU. Až bude po něm, smaž celý tenhle blok
+           (a stejný v index2.html) — nic jiného na něm nevisí.
+           ────────────────────────────────────────────────────────────── -->
+      <div class="provoz-info">
+        <p class="provoz-info-hlava">Nejbližší čtyři týdny</p>
+        <p>Otevřeno máme <strong>nepravidelně</strong> a <strong>většinu thajských jídel nevaříme</strong>.
+           Než vyrazíte, zavolejte prosím na <a href="tel:+420604962398">604&nbsp;962&nbsp;398</a> —
+           řekneme vám, co je dnes v kuchyni.</p>
+        <p class="provoz-info-chorvatsko"><strong>Chystáme chorvatská jídla.</strong>
+           Brzy k dispozici: <em>plněná paprika</em> a <em>čevapčiči</em>.</p>
+        <p class="provoz-info-peciva"><strong>Čerstvé pečivo každý den od 18 do 19 hodin</strong>
+           — bagety a croissanty.</p>
+      </div>
+
       <div class="dnes" id="dnesniNabidka" hidden></div>
 
       <div class="board">
@@ -492,7 +507,15 @@
           </ul>
         </div>
         <div class="board-col">
-          <h3 data-i18n="menu.soupsHeading">Salát &amp; malé</h3>
+          <!-- Chorvatska jidla. Zatim bez cen - dokud nevime, kolik budou
+               stat, je poctivejsi cenu neuvadet nez ji pozdeji menit. -->
+          <h3>Chorvatská kuchyně <span class="stitek-brzy">Brzy</span></h3>
+          <ul class="menu-list">
+            <li class="brzy"><span>Plněná paprika</span><span class="dots"></span><span class="price">brzy</span></li>
+            <li class="brzy"><span>Čevapčiči</span><span class="dots"></span><span class="price">brzy</span></li>
+          </ul>
+
+          <h3 class="mt" data-i18n="menu.soupsHeading">Salát &amp; malé</h3>
           <ul class="menu-list">
             <li><button type="button" class="dish-trigger" data-dish="leafsalad"><span data-i18n="dish.leafsalad">Listový salát s javorovým dresinkem</span></button><span class="g1">250 g</span><span class="dots"></span><span class="price">155 Kč</span></li>
             <li><button type="button" class="dish-trigger" data-dish="springroll"><span data-i18n="dish.springroll">Jarní závitky (spring rolls)</span></button><span class="g1">4 ks</span><span class="dots"></span><span class="price">155 Kč</span></li>

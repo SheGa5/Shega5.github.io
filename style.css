@@ -771,3 +771,41 @@ address { font-style: normal; font-size: 17px; margin: 16px 0 20px; line-height:
   font-size: 18px; font-weight: 600; color: #c9713f;
 }
 .lists-desc { display: block; font-size: 13px; line-height: 1.5; color: #6b6355; margin-top: 4px; }
+
+/* ---------- dočasné omezení provozu ----------
+   Hláška nad jídelníčkem. Je to informace, kterou host potřebuje dřív, než
+   si vybere jídlo, proto stojí nad ním a ne v patičce. Až omezení skončí,
+   smaž blok v index.html i index2.html; tyhle styly můžou zůstat. */
+.provoz-info {
+  border: 1px solid var(--terracotta);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 0 0 26px;
+  background: rgba(201, 113, 63, 0.06);
+  max-width: 70ch;
+}
+.provoz-info p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.65; }
+.provoz-info p:last-child { margin-bottom: 0; }
+.provoz-info-hlava {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--terracotta);
+}
+.provoz-info-chorvatsko {
+  margin-top: 12px; padding-top: 10px;
+  border-top: 1px dashed rgba(201, 113, 63, 0.35);
+}
+.provoz-info a { color: var(--terracotta); font-weight: 600; }
+
+/* Jidlo, ktere jeste nevarime. Stoji v menu schvalne - host vidi, ze se na
+   nej chystame. Cena se neuvadi, dokud ji neznáme. */
+.stitek-brzy {
+  display: inline-block; margin-left: 8px; padding: 1px 8px;
+  border-radius: 999px; background: var(--terracotta); color: #fff;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; vertical-align: middle; white-space: nowrap;
+}
+.brzy > span:first-child { opacity: .7; }
+.brzy .price, .brzy .price2 { opacity: .7; font-style: italic; }
+
+.provoz-info-peciva { margin-top: 10px; }
