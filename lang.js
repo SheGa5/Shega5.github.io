@@ -1150,15 +1150,15 @@
     // sedi s tim, co ma polozka v pokladne.
     bujrum: {
       ingredients: {
-        cs: "4 ks čevapčiči v pogáči, cibule, sýr, ajvar.",
-        en: "4 pcs ćevapi in pogača flatbread, onion, cheese, ajvar."
+        cs: "4 ks čevapčiči (mix vepřového a hovězího) v pogáči, cibule, sýr, ajvar.",
+        en: "4 pcs ćevapi (pork and beef mix) in pogača flatbread, onion, cheese, ajvar."
       },
       allergens: { cs: "Lepek, mléko", en: "Gluten, milk" }
     },
     masala_bujrum: {
       ingredients: {
-        cs: "8 ks čevapčiči v pogáči, cibule, sýr, ajvar.",
-        en: "8 pcs ćevapi in pogača flatbread, onion, cheese, ajvar."
+        cs: "8 ks čevapčiči (mix vepřového a hovězího) v pogáči, cibule, sýr, ajvar.",
+        en: "8 pcs ćevapi (pork and beef mix) in pogača flatbread, onion, cheese, ajvar."
       },
       allergens: { cs: "Lepek, mléko", en: "Gluten, milk" }
     },
