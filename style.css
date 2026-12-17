@@ -809,3 +809,35 @@ address { font-style: normal; font-size: 17px; margin: 16px 0 20px; line-height:
 .brzy .price, .brzy .price2 { opacity: .7; font-style: italic; }
 
 .provoz-info-peciva { margin-top: 10px; }
+
+/* SOFRA - balkanska nabidka. Jako jedina se ted opravdu vari, proto stoji
+   nahore a ma vlastni stitek. Slozeni jde primo do radku: tahle jidla nemaji
+   vlastni okno s alergeny jako zbytek listku. */
+.stitek-sofra {
+  display: inline-block; margin-left: 8px; padding: 1px 8px;
+  border-radius: 999px; background: var(--terracotta); color: #fff;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; vertical-align: middle; white-space: nowrap;
+}
+.sofra-popis { margin: 4px 0 10px; font-size: 14px; opacity: .7; max-width: 46ch; }
+.menu-list li.sofra { flex-wrap: wrap; }
+.menu-list li.sofra .sofra-slozeni {
+  flex: 1 1 100%; margin-top: 4px; font-size: 12.5px; opacity: .6;
+}
+
+/* Jidlo, ktere ted nevarime. Zustava v listku schvalne - host vidi, ze ho
+   delame, jen dnes neni, a nehleda ho priste jinde. Cena se neskrta: neni
+   zlevnena, jen nedostupna. Stejne resi stejnou vec style2.css. */
+.nedostupne .dish-trigger,
+.nedostupne .g1,
+.nedostupne .price { opacity: .45; }
+.nedostupne .dish-trigger { cursor: default; }
+.stitek-nedostupne {
+  display: inline-block; margin-left: 8px; padding: 1px 8px;
+  border-radius: 999px; background: #8C8C8C; color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: .02em;
+  text-transform: uppercase; white-space: nowrap; vertical-align: middle;
+}
+@media print {
+  .stitek-nedostupne { background: none; color: #000; border: 1px solid #000; }
+}
