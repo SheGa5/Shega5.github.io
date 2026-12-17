@@ -618,9 +618,17 @@
           <h3>SOFRA <span class="stitek-sofra">Vaříme teď</span></h3>
           <p class="sofra-popis">Prostřený stůl, u kterého se sedí společně. Gril, plněné papriky, sarma.</p>
           <ul class="menu2-list">
-            <li class="sofra"><span>BUJRUM</span><span class="dots2"></span><span class="price2">169 Kč</span><span class="sofra-slozeni">4 ks čevapčiči v pogáči, cibule, sýr, ajvar</span></li>
-            <li class="sofra"><span>MAŠALA BUJRUM</span><span class="dots2"></span><span class="price2">259 Kč</span><span class="sofra-slozeni">8 ks čevapčiči v pogáči, cibule, sýr, ajvar</span></li>
-            <li class="sofra"><span>Plněné papriky s rýží a rajskou omáčkou</span><span class="g2">300 g</span><span class="dots2"></span><span class="price2">199 Kč</span></li>
+            <li class="sofra"><button type="button" class="dish2-trigger" data-dish="bujrum"><span data-i18n="dish.bujrum">BUJRUM</span></button><span class="dots2"></span><span class="price2">169 Kč</span><span class="sofra-slozeni">4 ks čevapčiči v pogáči, cibule, sýr, ajvar</span></li>
+            <li class="sofra"><button type="button" class="dish2-trigger" data-dish="masala_bujrum"><span data-i18n="dish.masala_bujrum">MAŠALA BUJRUM</span></button><span class="dots2"></span><span class="price2">259 Kč</span><span class="sofra-slozeni">8 ks čevapčiči v pogáči, cibule, sýr, ajvar</span></li>
+            <li class="sofra"><button type="button" class="dish2-trigger" data-dish="stuffedpeppers"><span data-i18n="dish.stuffedpeppers">Plněné papriky s rýží a rajskou omáčkou</span></button><span class="g2">300 g</span><span class="dots2"></span><span class="price2">199 Kč</span></li>
+          </ul>
+
+          <!-- Co kuchyn zvladne vedle SOFRY. Stoji to nahore schvalne: host
+               ma hned videt, co dnes opravdu dostane. -->
+          <h3 class="mt2">Dnes k tomu ještě</h3>
+          <ul class="menu2-list">
+            <li><button type="button" class="dish2-trigger" data-dish="springrolls"><span data-i18n="dish2.springrolls">Jarní závitky (spring rolls)</span></button><span class="g2">4 ks</span><span class="dots2"></span><span class="price2">155 Kč</span></li>
+            <li><button type="button" class="dish2-trigger" data-dish="chickenpop"><span data-i18n="dish.chickenpop">Chicken Pop &amp; Fries</span></button><span class="g2">150 g</span><span class="dots2"></span><span class="price2">159 Kč</span></li>
           </ul>
 
           <h3 class="mt2" data-i18n="menu2.mainsHeading">Hlavní jídla</h3>
@@ -644,10 +652,8 @@
           <ul class="menu2-list">
             <li class="nedostupne"><button type="button" class="dish2-trigger" data-dish="tomyam_r"><span data-i18n="dish.tomyam">Tom Yam Kung (krevety)</span></button><span class="stitek-nedostupne" data-i18n="menu.unavailable">Dnes nedostupné</span><span class="g2">200 g</span><span class="dots2"></span><span class="price2">189 Kč</span></li>
             <li class="nedostupne"><button type="button" class="dish2-trigger" data-dish="beefbroth"><span data-i18n="dish2.beefbroth">Hovězí polévka s nudlemi</span></button><span class="stitek-nedostupne" data-i18n="menu.unavailable">Dnes nedostupné</span><span class="g2">350 g</span><span class="dots2"></span><span class="price2">165 Kč</span></li>
-            <li class="nedostupne"><button type="button" class="dish2-trigger" data-dish="springrolls"><span data-i18n="dish2.springrolls">Jarní závitky (spring rolls)</span></button><span class="stitek-nedostupne" data-i18n="menu.unavailable">Dnes nedostupné</span><span class="g2">4 ks</span><span class="dots2"></span><span class="price2">155 Kč</span></li>
             <li class="nedostupne"><button type="button" class="dish2-trigger" data-dish="carrotsoup"><span data-i18n="dish2.carrotsoup">Mrkvová polévka</span></button><span class="stitek-nedostupne" data-i18n="menu.unavailable">Dnes nedostupné</span><span class="g2">300 g</span><span class="dots2"></span><span class="price2">129 Kč</span></li>
             <li class="nedostupne"><button type="button" class="dish2-trigger" data-dish="caesar"><span data-i18n="dish.caesar">Caesar salát (kuře, krevety)</span></button><span class="stitek-nedostupne" data-i18n="menu.unavailable">Dnes nedostupné</span><span class="g2">200 g</span><span class="dots2"></span><span class="price2">225 Kč</span></li>
-            <li class="nedostupne"><button type="button" class="dish2-trigger" data-dish="chickenpop"><span data-i18n="dish.chickenpop">Chicken Pop &amp; Fries</span></button><span class="stitek-nedostupne" data-i18n="menu.unavailable">Dnes nedostupné</span><span class="g2">150 g</span><span class="dots2"></span><span class="price2">159 Kč</span></li>
             <li class="nedostupne"><button type="button" class="dish2-trigger" data-dish="frikadely"><span data-i18n="dish.frikadely">Křupavé kuřecí frikadely se sýrem a hranolky</span></button><span class="stitek-nedostupne" data-i18n="menu.unavailable">Dnes nedostupné</span><span class="g2">150 g</span><span class="dots2"></span><span class="price2">189 Kč</span></li>
             <li class="nedostupne"><button type="button" class="dish2-trigger" data-dish="fries"><span data-i18n="dish2.fries">Hranolky (majonéza / kečup)</span></button><span class="stitek-nedostupne" data-i18n="menu.unavailable">Dnes nedostupné</span><span class="g2">150 g</span><span class="dots2"></span><span class="price2">89 Kč</span></li>
           </ul>
