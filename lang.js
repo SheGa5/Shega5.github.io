@@ -51,8 +51,8 @@
       "res.note": "Poznámka (nepovinné)",
       "res.submit": "Odeslat rezervaci",
       "res.hint": "Odesláním se otevře e-mail s vyplněnými údaji — rezervaci potvrdíme zpětně telefonicky nebo e-mailem.",
-      "dish.pinsa_prosciutto": "Pinsa Prosciutto e Funghi (šunková)",
-      "dish.pizza": "Pizza",
+      "dish.pinsa_prosciutto": "Pinsa Prosciutto (šunková)",
+      "dish.pizza": "Pizza šunková",
       "dish.bujrum": "BUJRUM",
       "dish.masala_bujrum": "MAŠALA BUJRUM",
       "dish.stuffedpeppers": "Plněné papriky s rýží a rajskou omáčkou",
@@ -215,8 +215,8 @@
       "res.note": "Note (optional)",
       "res.submit": "Send reservation",
       "res.hint": "This opens an email with your details filled in — we'll confirm the reservation back by phone or email.",
-      "dish.pinsa_prosciutto": "Pinsa Prosciutto e Funghi (ham and mushrooms)",
-      "dish.pizza": "Pizza",
+      "dish.pinsa_prosciutto": "Pinsa Prosciutto (ham)",
+      "dish.pizza": "Ham pizza",
       "dish.bujrum": "BUJRUM",
       "dish.masala_bujrum": "MAŠALA BUJRUM",
       "dish.stuffedpeppers": "Stuffed peppers with rice and tomato sauce",
@@ -379,8 +379,8 @@
       "res.note": "Remarque (facultatif)",
       "res.submit": "Envoyer la réservation",
       "res.hint": "Cela ouvre un e-mail pré-rempli avec vos informations — nous confirmerons la réservation par téléphone ou e-mail.",
-      "dish.pinsa_prosciutto": "Pinsa Prosciutto e Funghi (jambon et champignons)",
-      "dish.pizza": "Pizza",
+      "dish.pinsa_prosciutto": "Pinsa Prosciutto (jambon)",
+      "dish.pizza": "Pizza au jambon",
       "dish.bujrum": "BUJRUM",
       "dish.masala_bujrum": "MAŠALA BUJRUM",
       "dish.stuffedpeppers": "Poivrons farcis au riz, sauce tomate",
@@ -543,8 +543,8 @@
       "res.note": "Коментар (необов'язково)",
       "res.submit": "Надіслати бронювання",
       "res.hint": "Відкриється лист із заповненими даними — ми підтвердимо бронювання телефоном або електронною поштою.",
-      "dish.pinsa_prosciutto": "Pinsa Prosciutto e Funghi (шинка, гриби)",
-      "dish.pizza": "Pizza",
+      "dish.pinsa_prosciutto": "Pinsa Prosciutto (шинка)",
+      "dish.pizza": "Піца з шинкою",
       "dish.bujrum": "BUJRUM",
       "dish.masala_bujrum": "MAŠALA BUJRUM",
       "dish.stuffedpeppers": "Фаршировані перці з рисом у томатному соусі",
@@ -707,8 +707,8 @@
       "res.note": "Ghi chú (không bắt buộc)",
       "res.submit": "Gửi yêu cầu đặt bàn",
       "res.hint": "Thao tác này sẽ mở email đã điền sẵn thông tin — chúng tôi sẽ xác nhận lại qua điện thoại hoặc email.",
-      "dish.pinsa_prosciutto": "Pinsa Prosciutto e Funghi (giăm bông, nấm)",
-      "dish.pizza": "Pizza",
+      "dish.pinsa_prosciutto": "Pinsa Prosciutto (giăm bông)",
+      "dish.pizza": "Pizza giăm bông",
       "dish.bujrum": "BUJRUM",
       "dish.masala_bujrum": "MAŠALA BUJRUM",
       "dish.stuffedpeppers": "Ớt chuông nhồi cơm sốt cà chua",
@@ -871,8 +871,8 @@
       "res.note": "หมายเหตุ (ไม่บังคับ)",
       "res.submit": "ส่งคำขอจองโต๊ะ",
       "res.hint": "ระบบจะเปิดอีเมลพร้อมข้อมูลที่กรอกไว้ — เราจะยืนยันการจองกลับทางโทรศัพท์หรืออีเมล",
-      "dish.pinsa_prosciutto": "Pinsa Prosciutto e Funghi (แฮมและเห็ด)",
-      "dish.pizza": "Pizza",
+      "dish.pinsa_prosciutto": "Pinsa Prosciutto (แฮม)",
+      "dish.pizza": "พิซซ่าแฮม",
       "dish.bujrum": "BUJRUM",
       "dish.masala_bujrum": "MAŠALA BUJRUM",
       "dish.stuffedpeppers": "พริกหวานยัดไส้ข้าว ราดซอสมะเขือเทศ",
@@ -1034,8 +1034,8 @@
       "res.note": "Nota (facoltativa)",
       "res.submit": "Invia la prenotazione",
       "res.hint": "All\u2019invio si apre un\u2019e-mail con i dati gi\u00e0 compilati \u2014 confermiamo la prenotazione per telefono o e-mail.",
-      "dish.pinsa_prosciutto": "Pinsa Prosciutto e Funghi (prosciutto e funghi)",
-      "dish.pizza": "Pizza",
+      "dish.pinsa_prosciutto": "Pinsa al prosciutto",
+      "dish.pizza": "Pizza al prosciutto",
       "dish.bujrum": "BUJRUM",
       "dish.masala_bujrum": "MAŠALA BUJRUM",
       "dish.stuffedpeppers": "Peperoni ripieni con riso e salsa di pomodoro",
@@ -1186,15 +1186,15 @@
     // Pinsa a pizza se pecou i ted, kdyz zbytek kuchyne stoji.
     pinsa_prosciutto: {
       ingredients: {
-        cs: "Rajčatová omáčka, mozzarella, dušená šunka, žampiony.",
-        en: "Tomato sauce, mozzarella, cooked ham, mushrooms."
+        cs: "Rajčatová omáčka, mozzarella, dušená šunka. Bez žampionů.",
+        en: "Tomato sauce, mozzarella, cooked ham. No mushrooms."
       },
       allergens: { cs: "Lepek, mléko", en: "Gluten, milk" }
     },
     pizza: {
       ingredients: {
-        cs: "Rajčatový základ, mozzarella, šunka, pikantní salám, žampiony.",
-        en: "Tomato base, mozzarella, ham, spicy salami, mushrooms."
+        cs: "Rajčatový základ, mozzarella, šunka, pikantní (čertovský/kotrový) salám.",
+        en: "Tomato base, mozzarella, ham, spicy salami."
       },
       allergens: { cs: "Lepek, mléko", en: "Gluten, milk" }
     },
