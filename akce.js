@@ -105,7 +105,10 @@ function loadFromGitHub(cfg) {
       // akce, ale stala sekce - diky razeni sestupne vyjde nad ne, a tam patri:
       // plati porad, ne jen jeden vecer.
       events.sort(function (a, b) { return (b.date || b.folder).localeCompare(a.date || a.folder); });
-      writeCache(cfg.repo, events);
+      // Prazdny vysledek se neuklada. Kdyz GitHub jednou odmitne dotaz, drzela
+      // se prazdna stranka jeste deset minut po tom, co uz zase odpovidal -
+      // a vypadalo to, ze se fotky ztratily.
+      if (events.length) writeCache(cfg.repo, events);
       return events;
     });
 }
