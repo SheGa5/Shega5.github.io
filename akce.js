@@ -235,7 +235,11 @@ function renderEvents(events) {
         f.replace(/\.[^.]+$/, '').replace(/^[0-9]+[_\-\s]*/, '').replace(/[_\-]+/g, ' ');
       return '<figure class="track">' +
         '<figcaption class="track-title">' + esc(cap) + '</figcaption>' +
-        '<audio controls preload="none" src="' + esc(src) + '"></audio>' +
+        // Bez tlacitka na stazeni: hudba je nas vlastni master a na webu ma
+        // hrat, ne se rozdavat. Nikomu to soubor nevezme, jen se o nej
+        // neprosi jednim klikem.
+        '<audio controls controlsList="nodownload noplaybackrate" ' +
+          'oncontextmenu="return false" preload="none" src="' + esc(src) + '"></audio>' +
       '</figure>';
     });
 
