@@ -141,7 +141,10 @@ function loadFolder(dir) {
     });
 
     return Promise.all(extras).then(function () {
-      if (!ev.photos.length && !ev.videos.length && !ev.videoLinks.length) return null;
+      // Slozka s hudbou je plnohodnotna sekce i bez jedine fotky - stalo to
+      // "Atmosferu" prvni den, kdy v ni byl jen text a skladby.
+      if (!ev.photos.length && !ev.videos.length && !ev.videoLinks.length &&
+          !ev.audio.length) return null;
       return ev;
     });
   }).catch(function () { return null; });
