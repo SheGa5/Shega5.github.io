@@ -161,7 +161,9 @@ function fileNumber(name) {
 }
 function extractCaptions(ev) {
   var nums = {};
-  ev.photos.concat(ev.videos).forEach(function (f) {
+  // I skladby: bez nich by radek "02: Distorted Bass Riff" nikam nepatril a
+  // zustal by viset v textu sekce jako veta navic.
+  ev.photos.concat(ev.videos, ev.audio || []).forEach(function (f) {
     var n = fileNumber(f);
     if (n) nums[n] = true;
   });

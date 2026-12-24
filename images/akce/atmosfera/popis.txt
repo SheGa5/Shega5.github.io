@@ -9,3 +9,6 @@ dost tělesné, aby je člověk cítil, ale ne tak hlasité, aby se u stolu neda
 Je to detail, kterého si většina hostů vědomě nevšimne. Všimne si jen toho, že se
 u nás dobře sedí. Plné stoly tu nemíváme každý večer — o to víc nám záleží na tom,
 aby se tu dalo v klidu sedět a poslouchat.
+
+01: Basová linka — vlastní master
+02: Distorted Bass Riff
