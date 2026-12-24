@@ -24,10 +24,30 @@ JAK PŘIDAT NOVOU AKCI
 
    Fotky:  .jpg  .jpeg  .png  .gif  .webp  .avif
    Videa:  .mp4  .webm  .mov  .m4v  .ogv
+   Hudba:  .mp3  .m4a  .aac  .wav  .ogg  .opus  .flac
 
    Řadí se podle názvu souboru, takže pomáhá číslovat: 01.jpg, 02.jpg, …
 
 3. Hotovo. Nic se nikam nezapisuje, stránka si složky načte sama.
+
+HUDBA VE SLOŽCE
+---------------
+Každá skladba se na stránce ukáže jako přehrávač nad fotkami. Název pod
+přehrávačem se vezme z názvu souboru (číslo a podtržítka se zahodí), takže
+"01_master-bass.mp3" se ukáže jako "master bass".
+
+Hezčí název se dá napsat do popis.txt řádkem s číslem souboru:
+
+    01: Vlastní master — basová linka
+
+Velikost: mp3 do ~10 MB na skladbu. GitHub nad 100 MB soubor vůbec nepustí a
+hostům se dlouhé stahování stejně nelíbí.
+
+STÁLÁ SEKCE BEZ DATA
+--------------------
+Složka BEZ data na začátku (třeba "atmosfera") není akce, ale stálá sekce —
+ukazuje se nad akcemi, protože platí pořád, ne jen jeden večer.
+
 
 VOLITELNÉ: VLASTNÍ NÁZEV A POPIS
 --------------------------------

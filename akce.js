@@ -6,7 +6,7 @@
 
    Struktura na GitHubu:
      images/akce/RRRR-MM-DD_nazev-akce/   ← jedna složka = jedna akce
-       01-foto.jpg, 02-foto.jpg, video.mp4
+       01-foto.jpg, 02-foto.jpg, video.mp4, hudba.mp3
        popis.txt            (volitelné: 1. řádek nadpis, zbytek popis)
        video-odkazy.txt     (volitelné: odkazy na YouTube, 1 na řádek)
 
@@ -18,6 +18,9 @@
 
 var PHOTO_EXT = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
 var VIDEO_EXT = ['mp4', 'webm', 'mov', 'm4v', 'ogv'];
+// Hudba: slozka muze obsahovat i skladby. Nehraji v lightboxu jako fotky -
+// u hudby se posloucha a prohlizi zaroven, takze prehravac zustava v textu.
+var AUDIO_EXT = ['mp3', 'm4a', 'aac', 'wav', 'ogg', 'opus', 'flac'];
 var CACHE_KEY = 'mmf_akce_cache';
 var CACHE_MS  = 10 * 60 * 1000;   // 10 minut, ať se GitHub API zbytečně netahá
 
@@ -98,6 +101,9 @@ function loadFromGitHub(cfg) {
     })
     .then(function (events) {
       events = events.filter(Boolean);
+      // Akce jdou od nejnovejsi. Slozka bez data v nazvu ("atmosfera") neni
+      // akce, ale stala sekce - diky razeni sestupne vyjde nad ne, a tam patri:
+      // plati porad, ne jen jeden vecer.
       events.sort(function (a, b) { return (b.date || b.folder).localeCompare(a.date || a.folder); });
       writeCache(cfg.repo, events);
       return events;
@@ -108,7 +114,7 @@ function loadFolder(dir) {
   return ghJson(dir.url).then(function (files) {
     var meta = parseFolderName(dir.name);
     var ev = { folder: dir.name, date: meta.date, title: meta.title,
-               description: '', photos: [], videos: [], videoLinks: [] };
+               description: '', photos: [], videos: [], audio: [], videoLinks: [] };
     var extras = [];
 
     files.sort(function (a, b) { return a.name.localeCompare(b.name, 'cs'); });
@@ -117,6 +123,7 @@ function loadFolder(dir) {
       var e = ext(f.name);
       if (PHOTO_EXT.indexOf(e) >= 0) ev.photos.push(f.name);
       else if (VIDEO_EXT.indexOf(e) >= 0) ev.videos.push(f.name);
+      else if (AUDIO_EXT.indexOf(e) >= 0) ev.audio.push(f.name);
       else if (f.name === 'popis.txt' || f.name === 'video-odkazy.txt') {
         extras.push(fetch(f.download_url).then(function (r) { return r.text(); })
           .then(function (txt) {
@@ -212,11 +219,25 @@ function renderEvents(events) {
         '<span class="yt-label">' + (v.kind === 'youtube' ? 'YOUTUBE' : 'VIMEO') + '</span></button>', ''));
     });
 
+    // Skladby: popisek se bere z popis.txt (radek "01: ..."), jinak z nazvu
+    // souboru - poradove cislo a podtrzitka v nem hostovi nic nerikaji.
+    var stopy = (ev.audio || []).map(function (f) {
+      var src = base + encodeURIComponent(f);
+      var cap = caps[fileNumber(f)] ||
+        f.replace(/\.[^.]+$/, '').replace(/^[0-9]+[_\-\s]*/, '').replace(/[_\-]+/g, ' ');
+      return '<figure class="track">' +
+        '<figcaption class="track-title">' + esc(cap) + '</figcaption>' +
+        '<audio controls preload="none" src="' + esc(src) + '"></audio>' +
+      '</figure>';
+    });
+
     var nPhoto = ev.photos.length;
     var nVideo = ev.videos.length + (ev.videoLinks || []).length;
+    var nAudio = stopy.length;
     var counts = [
       nPhoto ? nPhoto + ' ' + (nPhoto === 1 ? 'fotka' : nPhoto < 5 ? 'fotky' : 'fotek') : '',
-      nVideo ? nVideo + ' ' + (nVideo === 1 ? 'video' : nVideo < 5 ? 'videa' : 'videí') : ''
+      nVideo ? nVideo + ' ' + (nVideo === 1 ? 'video' : nVideo < 5 ? 'videa' : 'videí') : '',
+      nAudio ? nAudio + ' ' + (nAudio === 1 ? 'skladba' : nAudio < 5 ? 'skladby' : 'skladeb') : ''
     ].filter(Boolean).join(' · ');
 
     return '<div class="event">' +
@@ -226,6 +247,7 @@ function renderEvents(events) {
       '</div>' +
       (ev.description ? '<div class="event-desc">' + esc(ev.description) + '</div>' : '') +
       (counts ? '<div class="event-count">' + counts + '</div>' : '') +
+      (stopy.length ? '<div class="tracks">' + stopy.join('') + '</div>' : '') +
       '<div class="gallery">' + tiles.join('') + '</div>' +
     '</div>';
   }).join('');
