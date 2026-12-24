@@ -225,7 +225,10 @@ h1 {
 .lede2.on-dark { color: var(--cream); }
 
 /* timebar signature */
-.timebar { margin: 0 0 40px; }
+/* Body casove osy visi nad tratí absolutne, takze jejich popisky nejsou ve
+   flow - bez rezervovaneho mista pod nimi na ne naskakovala tlacitka hero.
+   72 px je vyska popisku (cas + rucicka pod nim), zbytek je odstup. */
+.timebar { margin: 0 0 32px; padding-bottom: 76px; }
 .timebar-track {
   position: relative;
   height: 6px;
@@ -530,6 +533,8 @@ h1 {
   .hero2-actions { flex-direction: column; }
   .btn2 { width: 100%; text-align: center; }
   .story, .offer, .evening, .contact2 { padding: 52px 0; }
+  /* Na mobilu popisek pod casem mizi, takze staci nizsi rezerva. */
+  .timebar { padding-bottom: 46px; }
   .timebar-point span { font-size: 11.5px; }
   .timebar-point small { display: none; }
   .topnav2 { display: none; }
