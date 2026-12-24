@@ -252,7 +252,9 @@ function renderEvents(events) {
       nAudio ? nAudio + ' ' + (nAudio === 1 ? 'skladba' : nAudio < 5 ? 'skladby' : 'skladeb') : ''
     ].filter(Boolean).join(' · ');
 
-    return '<div class="event">' +
+    // Kotva podle nazvu slozky: na sekci se da odkazat zvenku
+    // (akce.html#atmosfera), jinak by host pristal nahore a hledal.
+    return '<div class="event" id="' + esc(ev.folder.toLowerCase().replace(/[^a-z0-9]+/g, '-')) + '">' +
       '<div class="event-head">' +
         '<div class="event-title">' + esc(ev.title) + '</div>' +
         (ev.date ? '<div class="event-date">' + esc(formatDate(ev.date)) + '</div>' : '') +
@@ -263,6 +265,17 @@ function renderEvents(events) {
       '<div class="gallery">' + tiles.join('') + '</div>' +
     '</div>';
   }).join('');
+
+  skocNaKotvu();
+}
+
+// Odkaz zvenku miri na konkretni sekci, ale ta vznika az po nacteni z
+// GitHubu - prohlizec v tu chvili uz skakat nema kam, takze se skroluje rucne.
+function skocNaKotvu() {
+  var id = (location.hash || '').replace('#', '');
+  if (!id) return;
+  var cil = document.getElementById(id);
+  if (cil) cil.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function showNote(html) {

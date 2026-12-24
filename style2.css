@@ -266,6 +266,16 @@ h1 {
 }
 
 .hero2-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Odkaz na hudbu pod tlacitky. Drzi se stranou, aby neprebil vecerni nabidku,
+   ale je videt hned pri prvnim pohledu - jinak by o hudbe nikdo nevedel. */
+.hero2-music { margin: 18px 0 0; font-size: 14.5px; }
+.hero2-music a {
+  color: rgba(255, 255, 255, 0.82); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28); padding-bottom: 2px;
+}
+.hero2-music a:hover { color: #fff; border-bottom-color: #fff; }
 .btn2 {
   display: inline-block;
   padding: 14px 26px;
