@@ -42,6 +42,38 @@
   .tecka.light { background: var(--light); }
   .tecka.very-light { background: var(--very); }
 
+  /* Krychle. Sest sten po devíti uzlech; odstin barvy nese stav, cislo je
+     poradi uzlu ve skupine. Totez, co ukazuje lokalni aplikace - jen bez
+     editace, protoze na GitHub Pages nic nebezi. */
+  .kostka { margin: 40px 0 0; display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; }
+  @media (min-width: 900px) { .kostka { grid-template-columns: 1fr 1fr; align-items: center; } }
+  .scena { perspective: 1100px; height: 380px; display: flex; align-items: center; justify-content: center; }
+  .krychle {
+    width: 230px; height: 230px; position: relative; transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.22,.61,.36,1);
+  }
+  .stena {
+    position: absolute; width: 230px; height: 230px; display: grid;
+    grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+    gap: 6px; padding: 6px; border-radius: 8px;
+    background: rgba(10,14,22,.92); border: 1px solid var(--line);
+  }
+  .dlazdice {
+    border-radius: 5px; border: 0; cursor: pointer; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font: 700 11px/1 ui-monospace, Consolas, monospace; color: rgba(0,0,0,.55);
+  }
+  .dlazdice:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .ovladani { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .ovladani button {
+    border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .ovladani button i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .kostka-popis { color: var(--muted); font-size: 14px; }
+  .kostka-popis strong { color: var(--text); }
+
   section.skupina { margin: 44px 0 0; }
   .hlava { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
   .hlava .cislo {
@@ -111,6 +143,19 @@
     </div>
   </header>
 
+  <section class="kostka">
+    <div class="scena"><div class="krychle" id="krychle"></div></div>
+    <div>
+      <div class="ovladani" id="ovladani"></div>
+      <p class="kostka-popis" style="margin-top:14px">
+        Six faces, one for each team pairing; nine nodes on each face. The
+        <strong>colour</strong> is the pairing, the <strong>shade</strong> is how far the node
+        has got, the <strong>number</strong> is its position in the group. Turn the cube with the
+        buttons or by dragging it; click a tile to read the node.
+      </p>
+    </div>
+  </section>
+
   <main id="mrizky"></main>
 
   <footer>
@@ -146,6 +191,83 @@
     return '<div class="stat"><div class="k">' + s[0] + '</div><div class="v">' + s[1] + '</div></div>';
   }).join('');
 
+  /* ── krychle ──────────────────────────────────────────────────────────
+     Steny jdou v poradi skupin 1-6. Prvni ctyri do stran, pate nahoru,
+     seste dolu - jinak by se dve steny prekryly a dve by nebyly videt. */
+  var PRUHLEDNOST = { 'very-light': .28, 'light': .62, 'full': 1 };
+  var TRANSFORMY = [
+    'rotateY(0deg) translateZ(115px)',
+    'rotateY(90deg) translateZ(115px)',
+    'rotateY(180deg) translateZ(115px)',
+    'rotateY(-90deg) translateZ(115px)',
+    'rotateX(90deg) translateZ(115px)',
+    'rotateX(-90deg) translateZ(115px)'
+  ];
+  var OTOCENI = [
+    { x: 0, y: 0 }, { x: 0, y: -90 }, { x: 0, y: 180 },
+    { x: 0, y: 90 }, { x: -90, y: 0 }, { x: 90, y: 0 }
+  ];
+  var uhel = { x: -18, y: -24 };
+  var krychle = document.getElementById('krychle');
+
+  function uzlySkupiny(g) {
+    return d.uzly.filter(function (u) { return u.kod.indexOf(g.kod + '-') === 0; });
+  }
+  function otoc() {
+    krychle.style.transform = 'rotateX(' + uhel.x + 'deg) rotateY(' + uhel.y + 'deg)';
+  }
+
+  krychle.innerHTML = d.skupiny.map(function (g, i) {
+    return '<div class="stena" style="transform:' + TRANSFORMY[i] + '">' +
+      uzlySkupiny(g).map(function (u) {
+        var poradi = u.kod.split('-')[1] || '';
+        return '<button class="dlazdice" data-kod="' + u.kod + '"' +
+          ' style="background:' + g.barva + ';opacity:' + (PRUHLEDNOST[u.stav] || .28) + '"' +
+          ' title="' + u.kod + ' — ' + u.nazev.replace(/"/g, '') + '">' +
+          String(parseInt(poradi, 10) || '') + '</button>';
+      }).join('') + '</div>';
+  }).join('');
+  otoc();
+
+  document.getElementById('ovladani').innerHTML = d.skupiny.map(function (g, i) {
+    var sve = uzlySkupiny(g);
+    var hotovo = sve.filter(function (u) { return u.stav === 'full'; }).length;
+    return '<button data-stena="' + i + '"><i style="background:' + g.barva + '"></i>' +
+      g.kod + ' <span style="color:var(--muted);font-weight:600">' + hotovo + '/' + sve.length + '</span></button>';
+  }).join('');
+
+  document.getElementById('ovladani').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-stena]');
+    if (!b) return;
+    var o = OTOCENI[+b.getAttribute('data-stena')];
+    uhel.x = o.x; uhel.y = o.y; otoc();
+  });
+
+  /* Tazeni mysi i prstem. Pri tazeni se neotevira uzel - jinak by kazde
+     otoceni skoncilo oknem. */
+  var tahne = null, tazeno = false;
+  function start(x, y) { tahne = { x: x, y: y }; tazeno = false; }
+  function pohyb(x, y) {
+    if (!tahne) return;
+    var dx = x - tahne.x, dy = y - tahne.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) tazeno = true;
+    uhel.y += dx * .4; uhel.x -= dy * .4;
+    tahne = { x: x, y: y };
+    krychle.style.transition = 'none';
+    otoc();
+  }
+  function konec() { tahne = null; krychle.style.transition = ''; }
+  krychle.addEventListener('mousedown', function (e) { start(e.clientX, e.clientY); });
+  window.addEventListener('mousemove', function (e) { pohyb(e.clientX, e.clientY); });
+  window.addEventListener('mouseup', konec);
+  krychle.addEventListener('touchstart', function (e) {
+    start(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  krychle.addEventListener('touchmove', function (e) {
+    pohyb(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  krychle.addEventListener('touchend', konec);
+
   /* mrizky po skupinach */
   var html = d.skupiny.map(function (g) {
     var sve = d.uzly.filter(function (u) { return u.kod.indexOf(g.kod + '-') === 0; });
@@ -180,6 +302,17 @@
     document.getElementById('oknoTelo').textContent = u.text;
     if (okno.showModal) okno.showModal(); else okno.setAttribute('open', '');
   });
+  krychle.addEventListener('click', function (e) {
+    var b = e.target.closest('.dlazdice');
+    if (!b || tazeno) return;
+    var u = d.uzly.filter(function (x) { return x.kod === b.getAttribute('data-kod'); })[0];
+    if (!u) return;
+    document.getElementById('oknoKod').textContent = u.kod + (u.id ? ' · ID ' + u.id : '');
+    document.getElementById('oknoNazev').textContent = u.nazev;
+    document.getElementById('oknoTelo').textContent = u.text || 'No text written for this node yet.';
+    if (okno.showModal) okno.showModal(); else okno.setAttribute('open', '');
+  });
+
   document.getElementById('oknoZavrit').onclick = function () {
     if (okno.close) okno.close(); else okno.removeAttribute('open');
   };
