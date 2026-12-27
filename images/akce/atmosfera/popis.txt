@@ -12,3 +12,4 @@ aby se tu dalo v klidu sedět a poslouchat.
 
 01: Basová linka
 02: Distorted Bass Riff
+03: Basová linka — čistý master
