@@ -16,10 +16,17 @@
   .ovladani button:hover{background:rgba(255,255,255,.22)}
   #stav{position:fixed;left:14px;bottom:16px;color:#fff;opacity:.7;
     font:600 13px system-ui,sans-serif;display:none}
+  /* Cesta zpet na web - behem novorocniho prepnuti je to jedina cesta k menu. */
+  .na-web{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;color:#fff;
+    text-decoration:none;font:600 15px system-ui,sans-serif;opacity:.55;
+    border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:9px 18px;
+    backdrop-filter:blur(4px);transition:opacity .3s}
+  .na-web:hover{opacity:1}
 </style>
 </head>
 <body>
 <canvas id="platno"></canvas>
+<a class="na-web" href="https://motolmixfusion.cz/?bezohnostroje">Jídelní lístek →</a>
 <div class="ovladani">
   <button onclick="document.documentElement.requestFullscreen()">⛶ Na celou obrazovku</button>
   <button id="natocit" onclick="natocVideo(1920,1080)">⏺ Natočit 15 s · Full HD</button>
