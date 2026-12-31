@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Šťastný nový rok 2027 — MotolMixFusion</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  html,body{margin:0;height:100%;background:#05030a;overflow:hidden}
+  canvas{display:block;width:100%;height:100%}
+  .ovladani{position:fixed;right:14px;bottom:14px;display:flex;gap:8px;
+    font:600 13px system-ui,-apple-system,sans-serif;opacity:.25;transition:opacity .3s}
+  .ovladani:hover{opacity:1}
+  .ovladani button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);
+    border-radius:8px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(4px)}
+  .ovladani button:hover{background:rgba(255,255,255,.22)}
+  #stav{position:fixed;left:14px;bottom:16px;color:#fff;opacity:.7;
+    font:600 13px system-ui,sans-serif;display:none}
+</style>
+</head>
+<body>
+<canvas id="platno"></canvas>
+<div class="ovladani">
+  <button onclick="document.documentElement.requestFullscreen()">⛶ Na celou obrazovku</button>
+  <button id="natocit" onclick="natocVideo()">⏺ Natočit 15 s</button>
+</div>
+<div id="stav"></div>
+
+<script>
+// ── Novoroční ohňostroj ───────────────────────────────────────────────────
+// Vlastní, ne stažené: nikomu nepatří, nikdo za něj nechce licenci a je na
+// něm jméno podniku. Pustí se na obrazovce v provozu, nebo se z něj natočí
+// video na sociální sítě - nahrává to prohlížeč, nic se nikam neposílá.
+const platno = document.getElementById('platno');
+const kr = platno.getContext('2d');
+let S = 0, V = 0;
+
+function rozmer() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  S = platno.width = Math.floor(innerWidth * dpr);
+  V = platno.height = Math.floor(innerHeight * dpr);
+  kr.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', rozmer);
+rozmer();
+
+const sirka = () => innerWidth, vyska = () => innerHeight;
+const nahodne = (a, b) => a + Math.random() * (b - a);
+
+// Fialová od Wokáče, zlatá a doplňkové - ne duha, ať to ladí se značkou.
+const BARVY = ['#c79af0', '#ffd27a', '#ff8fb1', '#9ad7f0', '#fff3c4', '#e8b4ff'];
+
+const rakety = [];
+const jiskry = [];
+
+class Raketa {
+  constructor() {
+    this.x = nahodne(sirka() * 0.15, sirka() * 0.85);
+    this.y = vyska();
+    this.cil = nahodne(vyska() * 0.12, vyska() * 0.45);
+    this.rychlost = nahodne(7, 11);
+    this.barva = BARVY[Math.floor(Math.random() * BARVY.length)];
+  }
+  krok() {
+    this.y -= this.rychlost;
+    this.rychlost *= 0.985;
+    if (this.y <= this.cil || this.rychlost < 1.6) { vybuchni(this.x, this.y, this.barva); return false; }
+    return true;
+  }
+  nakresli() {
+    kr.beginPath();
+    kr.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+    kr.fillStyle = this.barva;
+    kr.shadowBlur = 14; kr.shadowColor = this.barva;
+    kr.fill();
+    kr.shadowBlur = 0;
+  }
+}
+
+class Jiskra {
+  constructor(x, y, uhel, sila, barva) {
+    this.x = x; this.y = y;
+    this.vx = Math.cos(uhel) * sila;
+    this.vy = Math.sin(uhel) * sila;
+    this.zivot = 1;
+    this.ubyva = nahodne(0.009, 0.019);
+    this.barva = barva;
+  }
+  krok() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.055;          // gravitace
+    this.vx *= 0.985;
+    this.vy *= 0.985;
+    this.zivot -= this.ubyva;
+    return this.zivot > 0;
+  }
+  nakresli() {
+    kr.globalAlpha = Math.max(this.zivot, 0);
+    kr.beginPath();
+    kr.arc(this.x, this.y, 2, 0, Math.PI * 2);
+    kr.fillStyle = this.barva;
+    kr.shadowBlur = 10; kr.shadowColor = this.barva;
+    kr.fill();
+    kr.shadowBlur = 0;
+    kr.globalAlpha = 1;
+  }
+}
+
+function vybuchni(x, y, barva) {
+  const pocet = Math.floor(nahodne(70, 130));
+  const dvoubarevne = Math.random() < 0.35;
+  const druha = BARVY[Math.floor(Math.random() * BARVY.length)];
+  for (let i = 0; i < pocet; i++) {
+    const uhel = (Math.PI * 2 * i) / pocet + nahodne(-0.05, 0.05);
+    const sila = nahodne(1.5, 6.5);
+    jiskry.push(new Jiskra(x, y, uhel, sila, dvoubarevne && i % 2 ? druha : barva));
+  }
+}
+
+// Text se objeví až po chvíli, ať první salva není schovaná za nápisem.
+const start = performance.now();
+function napis(cas) {
+  const naber = Math.min(Math.max((cas - 1200) / 1400, 0), 1);
+  if (naber <= 0) return;
+  const stred = sirka() / 2;
+  const zaklad = Math.min(sirka() * 0.11, vyska() * 0.17);
+  kr.save();
+  kr.globalAlpha = naber;
+  kr.textAlign = 'center';
+  kr.shadowColor = 'rgba(199,154,240,.85)';
+  kr.shadowBlur = 26;
+  kr.fillStyle = '#fff';
+  kr.font = `700 ${zaklad}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  kr.fillText('2027', stred, vyska() * 0.47);
+  kr.shadowBlur = 14;
+  kr.font = `600 ${zaklad * 0.3}px system-ui, -apple-system, sans-serif`;
+  kr.fillText('Šťastný nový rok přeje', stred, vyska() * 0.57);
+  kr.fillStyle = '#ffd27a';
+  kr.font = `700 ${zaklad * 0.42}px system-ui, -apple-system, sans-serif`;
+  kr.fillText('MotolMixFusion', stred, vyska() * 0.66);
+  kr.restore();
+}
+
+let dalsi = 0;
+function smycka(cas) {
+  // Doznívání místo mazání: po jiskrách zůstane stopa.
+  kr.fillStyle = 'rgba(5,3,10,0.26)';
+  kr.fillRect(0, 0, sirka(), vyska());
+
+  if (cas > dalsi) {
+    rakety.push(new Raketa());
+    if (Math.random() < 0.3) rakety.push(new Raketa());
+    dalsi = cas + nahodne(380, 950);
+  }
+
+  for (let i = rakety.length - 1; i >= 0; i--) {
+    if (rakety[i].krok()) rakety[i].nakresli(); else rakety.splice(i, 1);
+  }
+  for (let i = jiskry.length - 1; i >= 0; i--) {
+    if (jiskry[i].krok()) jiskry[i].nakresli(); else jiskry.splice(i, 1);
+  }
+
+  napis(cas - start);
+  requestAnimationFrame(smycka);
+}
+requestAnimationFrame(smycka);
+
+// ── Natočení videa ────────────────────────────────────────────────────────
+// Nahrává přímo plátno, takže vznikne přesně to, co je vidět. WebM proto, že
+// ho umí každý prohlížeč i Facebook a Instagram; na střih se dá překódovat.
+function natocVideo() {
+  const tlacitko = document.getElementById('natocit');
+  const stav = document.getElementById('stav');
+  if (!platno.captureStream || typeof MediaRecorder === 'undefined') {
+    stav.style.display = 'block';
+    stav.textContent = 'Tenhle prohlížeč natáčení neumí — zkus Chrome.';
+    return;
+  }
+  const proud = platno.captureStream(30);
+  const typy = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  const typ = typy.find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const zapis = new MediaRecorder(proud, { mimeType: typ, videoBitsPerSecond: 8000000 });
+  const kusy = [];
+  zapis.ondataavailable = e => { if (e.data.size) kusy.push(e.data); };
+  zapis.onstop = () => {
+    const blob = new Blob(kusy, { type: 'video/webm' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'motolmixfusion-novy-rok-2027.webm';
+    a.click();
+    stav.textContent = 'Hotovo — video staženo (' + Math.round(blob.size / 1024 / 1024 * 10) / 10 + ' MB)';
+    tlacitko.disabled = false;
+    tlacitko.textContent = '⏺ Natočit 15 s';
+    setTimeout(() => { stav.style.display = 'none'; }, 8000);
+  };
+  zapis.start();
+  tlacitko.disabled = true;
+  stav.style.display = 'block';
+  let zbyva = 15;
+  stav.textContent = 'Natáčím… ' + zbyva + ' s';
+  const tik = setInterval(() => {
+    zbyva--;
+    stav.textContent = 'Natáčím… ' + zbyva + ' s';
+    if (zbyva <= 0) { clearInterval(tik); zapis.stop(); }
+  }, 1000);
+}
+</script>
+</body>
+</html>
