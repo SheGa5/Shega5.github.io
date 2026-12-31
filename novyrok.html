@@ -22,7 +22,8 @@
 <canvas id="platno"></canvas>
 <div class="ovladani">
   <button onclick="document.documentElement.requestFullscreen()">⛶ Na celou obrazovku</button>
-  <button id="natocit" onclick="natocVideo()">⏺ Natočit 15 s</button>
+  <button id="natocit" onclick="natocVideo(1920,1080)">⏺ Natočit 15 s · Full HD</button>
+  <button id="natocit-stories" onclick="natocVideo(1080,1920)">⏺ Na výšku · stories</button>
 </div>
 <div id="stav"></div>
 
@@ -33,18 +34,23 @@
 // video na sociální sítě - nahrává to prohlížeč, nic se nikam neposílá.
 const platno = document.getElementById('platno');
 const kr = platno.getContext('2d');
-let S = 0, V = 0;
+// Kresli se do logickych rozmeru; pri natacení se prepnou na pevne 1920x1080,
+// aby video nevzniklo v rozmerech okna prohlizece (VLC pak hlasi necele 1K).
+let LOG_S = 0, LOG_V = 0, natacim = false;
 
 function rozmer() {
+  if (natacim) return;                 // behem natacení rozmer nesahat
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  S = platno.width = Math.floor(innerWidth * dpr);
-  V = platno.height = Math.floor(innerHeight * dpr);
+  LOG_S = innerWidth; LOG_V = innerHeight;
+  platno.width = Math.floor(LOG_S * dpr);
+  platno.height = Math.floor(LOG_V * dpr);
+  platno.style.width = ''; platno.style.height = '';
   kr.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 addEventListener('resize', rozmer);
 rozmer();
 
-const sirka = () => innerWidth, vyska = () => innerHeight;
+const sirka = () => LOG_S, vyska = () => LOG_V;
 const nahodne = (a, b) => a + Math.random() * (b - a);
 
 // Fialová od Wokáče, zlatá a doplňkové - ne duha, ať to ladí se značkou.
@@ -169,33 +175,53 @@ requestAnimationFrame(smycka);
 // ── Natočení videa ────────────────────────────────────────────────────────
 // Nahrává přímo plátno, takže vznikne přesně to, co je vidět. WebM proto, že
 // ho umí každý prohlížeč i Facebook a Instagram; na střih se dá překódovat.
-function natocVideo() {
+function natocVideo(sirkaVidea = 1920, vyskaVidea = 1080) {
   const tlacitko = document.getElementById('natocit');
+  const tlacitko2 = document.getElementById('natocit-stories');
   const stav = document.getElementById('stav');
   if (!platno.captureStream || typeof MediaRecorder === 'undefined') {
     stav.style.display = 'block';
     stav.textContent = 'Tenhle prohlížeč natáčení neumí — zkus Chrome.';
     return;
   }
+
+  // Platno se prepne na rozliseni videa a CSS ho jen dopocita na obrazovku,
+  // takze nahravka je ostra bez ohledu na to, jak velke je okno.
+  natacim = true;
+  LOG_S = sirkaVidea; LOG_V = vyskaVidea;
+  platno.width = sirkaVidea; platno.height = vyskaVidea;
+  kr.setTransform(1, 0, 0, 1, 0, 0);
+  platno.style.width = '100%'; platno.style.height = '100%';
+  platno.style.objectFit = 'contain';
+
   const proud = platno.captureStream(30);
-  const typy = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  // MP4 napred: Instagram, Facebook i Windows ho berou bez reptani, kdezto
+  // WebM nekde jen bile okno. Starsi prohlizec MP4 neumi, tam zbyde WebM.
+  const typy = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4',
+                'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
   const typ = typy.find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const mp4 = typ.startsWith('video/mp4');
   const zapis = new MediaRecorder(proud, { mimeType: typ, videoBitsPerSecond: 8000000 });
   const kusy = [];
   zapis.ondataavailable = e => { if (e.data.size) kusy.push(e.data); };
   zapis.onstop = () => {
-    const blob = new Blob(kusy, { type: 'video/webm' });
+    const blob = new Blob(kusy, { type: mp4 ? 'video/mp4' : 'video/webm' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'motolmixfusion-novy-rok-2027.webm';
+    a.download = 'motolmixfusion-novy-rok-2027.' + (mp4 ? 'mp4' : 'webm');
     a.click();
-    stav.textContent = 'Hotovo — video staženo (' + Math.round(blob.size / 1024 / 1024 * 10) / 10 + ' MB)';
+    stav.textContent = 'Hotovo — ' + (mp4 ? 'MP4' : 'WebM') + ' ' + sirkaVidea + '×' + vyskaVidea +
+                       ', ' + Math.round(blob.size / 1024 / 1024 * 10) / 10 + ' MB';
+    natacim = false;
+    rozmer();
     tlacitko.disabled = false;
-    tlacitko.textContent = '⏺ Natočit 15 s';
+    tlacitko2.disabled = false;
+    tlacitko.textContent = '⏺ Natočit 15 s · Full HD';
     setTimeout(() => { stav.style.display = 'none'; }, 8000);
   };
   zapis.start();
   tlacitko.disabled = true;
+  tlacitko2.disabled = true;
   stav.style.display = 'block';
   let zbyva = 15;
   stav.textContent = 'Natáčím… ' + zbyva + ' s';
