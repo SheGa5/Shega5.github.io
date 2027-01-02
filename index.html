@@ -3,21 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>
-/* Novoroční přepnutí — platí do 1. 1. 2027 04:10, pak se stránka chová zase
-   normálně a tenhle kus se může smazat. Běží hned v hlavičce, aby návštěvník
-   nezahlédl kus webu, než se přesměruje.
-   Vypnout dřív: otevřít motolmixfusion.cz/?bezohnostroje   */
-(function () {
-  try {
-    if (location.search.indexOf('bezohnostroje') !== -1) return;
-    if (sessionStorage.getItem('bezohnostroje')) return;
-    if (new Date() < new Date('2027-01-01T04:10:00+01:00')) {
-      location.replace('/novyrok.html');
-    }
-  } catch (e) { /* radši web než bílá stránka */ }
-})();
-</script>
 <!-- ikona webu: soubory patri do korene repa vedle index.html -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
